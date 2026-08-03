@@ -1,0 +1,15 @@
+# Never commit exported data — these files contain your actual weight history.
+mn-fitness-*.json
+
+# Build output (regenerate with build-single-file.ps1)
+dist/
+
+# Local tooling
+.wrangler/
+node_modules/
+*.local
+
+# OS noise
+.DS_Store
+Thumbs.db
+desktop.ini

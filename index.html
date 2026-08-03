@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>M &amp; N Fitness</title>
+  <meta name="description" content="Weight tracking, workouts, recipes and shared rewards for two people.">
+  <link rel="stylesheet" href="css/styles.css">
+
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="M &amp; N">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#6366f1">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c0e13">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-mark">🏋️</span>
+      <span class="brand-text">M &amp; N <span class="brand-light">Fitness</span></span>
+    </div>
+
+    <div class="profile-switch" id="profileSwitch" role="tablist" aria-label="Whose data to show">
+      <button class="pswitch" data-profile="M" role="tab">M</button>
+      <button class="pswitch" data-profile="N" role="tab">N</button>
+    </div>
+
+    <button class="sync-pill" id="syncPill" data-tone="dim" title="Sync status"></button>
+    <button class="icon-btn" id="themeBtn" title="Switch theme" aria-label="Switch theme">◐</button>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs" role="tablist" aria-label="Sections">
+  <button class="tab" data-tab="dashboard" role="tab"><span class="tab-ico">🏠</span><span>Home</span></button>
+  <button class="tab" data-tab="weight"    role="tab"><span class="tab-ico">⚖️</span><span>Weight</span></button>
+  <button class="tab" data-tab="workouts"  role="tab"><span class="tab-ico">💪</span><span>Train</span></button>
+  <button class="tab" data-tab="recipes"   role="tab"><span class="tab-ico">🥗</span><span>Recipes</span></button>
+  <button class="tab" data-tab="rewards"   role="tab"><span class="tab-ico">🏆</span><span>Rewards</span></button>
+  <button class="tab" data-tab="settings"  role="tab"><span class="tab-ico">⚙️</span><span>Settings</span></button>
+</nav>
+
+<main id="view" class="view" role="tabpanel"></main>
+
+<div class="fab-wrap">
+  <button class="fab fab-secondary" id="fabWeight" title="Log weight">⚖️</button>
+  <button class="fab" id="fabWorkout" title="Log workout">＋</button>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop" hidden>
+  <div class="modal" id="modal" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <h2 id="modalTitle">…</h2>
+      <button class="icon-btn" id="modalClose" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<div class="toast-stack" id="toasts" aria-live="polite"></div>
+
+<script src="js/recipes.js"></script>
+<script src="js/workouts.js"></script>
+<script src="js/game.js"></script>
+<script src="js/store.js"></script>
+<script src="js/sync.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
